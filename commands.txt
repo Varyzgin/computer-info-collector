@@ -1,17 +1,27 @@
 LINUX
 Запуск от администратора (сценарий спросит ID и папку):
+
   sudo bash inventory_linux.sh
+
 Или передать ID и папку заранее:
-  sudo bash inventory_linux.sh PC-123 /mnt/inventory
+
+  sudo bash inventory_linux.sh K00004 /mnt/inventory
+
 Сетевой ресурс должен быть заранее подключён как папка, доступная пользователю root.
 При необходимости передать созданный файл обычному пользователю:
+
   sudo chown "$(id -u):$(id -g)" /mnt/inventory/PC-123_*.txt
+
 
 WINDOWS
 Запустите PowerShell от имени администратора, перейдите в папку со скриптом:
+
   powershell -NoProfile -ExecutionPolicy Bypass -File .\inventory_windows.ps1
+
 Сценарий спросит ID и папку. Либо передайте их заранее:
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\inventory_windows.ps1 -ComputerId PC-123 -Destination '\\server\share\inventory'
+
+  powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\9otd\Downloads\inventory_windows.ps1 -ComputerId K00004 -Destination '\\192.168.22.250\share\Hospital IT Projects\Inventorization\Data\Computers'
+
 Для сетевой папки укажите UNC-путь и убедитесь, что он доступен из PowerShell с правами администратора. Подключённые сетевые диски могут быть недоступны в повышенном сеансе.
 
 Имя отчёта: ID_годмесяцдень_часыминутысекунды.txt. Пустой путь означает текущую папку. Если копирование не удалось, сценарий покажет путь к локальной временной копии отчёта.
