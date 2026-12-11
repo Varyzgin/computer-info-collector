@@ -29,7 +29,7 @@ function W($class,$props='*',$ns='root\cimv2') {
     } catch { "Unavailable ${ns}:${class}: $($_.Exception.Message)" }
 }
 'Local inventory report' | Out-File $OutputPath -Encoding UTF8
-Collect '01 SYSTEM' { Get-Date; W Win32_ComputerSystem @('Name','Manufacturer','Model','Domain','PartOfDomain','Workgroup','UserName','SystemType','TotalPhysicalMemory'); W Win32_ComputerSystemProduct @('Name','Vendor','IdentifyingNumber','UUID'); W Win32_SystemEnclosure @('Manufacturer','SerialNumber','ChassisTypes','SMBIOSAssetTag'); W Win32_BIOS @('Manufacturer','SerialNumber','SMBIOSBIOSVersion','ReleaseDate'); Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control' -Name PEFirmwareType }
+Collect '01 SYSTEM' { Get-Date; W Win32_ComputerSystem @('Name','Manufacturer','Model','Domain','PartOfDomain','Workgroup','UserName','SystemType','TotalPhysicalMemory'); W Win32_ComputerSystemProduct @('Name','Vendor','IdentifyingNumber','UUID'); W Win32_SystemEnclosure @('Manufacturer','SerialNumber','ChassisTypes','SMBIOSAssetTag'); W Win32_BIOS @('Manufacturer','SerialNumber','SMBIOSBIOSVersion','ReleaseDate'); try { Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control' -Name PEFirmwareType -ErrorAction Stop | Select-Object PEFirmwareType } catch { 'Firmware type unavailable on this system' } }
 Collect '02 CPU' { W Win32_Processor }
 Collect '03 BOARD' { W Win32_BaseBoard; W Win32_SystemSlot }
 Collect '04 RAM' { W Win32_PhysicalMemory; W Win32_PhysicalMemoryArray }
