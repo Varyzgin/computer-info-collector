@@ -1,7 +1,7 @@
 LINUX
 Запуск от администратора (сценарий спросит ID и папку):
 
-  sudo bash -c 'read -r -p "Имя пользователя SMB: " mda; read -r -p "Домен: " domain; read -r -p "ID компьютера: " id; mkdir -p /mnt/inventory && mount -t cifs "//192.168.22.250/share" /mnt/inventory -o "username=$user,domain=$domain,file_mode=0644,dir_mode=0755" && bash ./inventory_linux.sh "$id" "/mnt/inventory/Hospital IT Projects/Inventorization/Data/Computers"'
+  sudo bash -c 'read -r -p "Имя пользователя SMB: " mda; read -r -p "Домен: " nodkb.local; read -r -p "ID компьютера: " K00002; mkdir -p /mnt/inventory && mount -t cifs "//192.168.22.250/share" /mnt/inventory -o "username=$user,domain=$domain,file_mode=0644,dir_mode=0755" && bash ./inventory_linux.sh "$id" "/mnt/inventory/HospitalITProjects/Inventorization/Data/Computers"'
 
 
 WINDOWS
@@ -11,7 +11,7 @@ WINDOWS
 
 Сценарий спросит ID и папку. Либо передайте их заранее:
 
-  powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\9otd\Downloads\inventory_windows.ps1 -ComputerId K00004 -Destination '\\192.168.22.250\share\Hospital IT Projects\Inventorization\Data\Computers'
+  powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\9otd\Downloads\inventory_windows.ps1 -ComputerId K00004 -Destination '\\192.168.22.250\share\HospitalITProjects\Inventorization\Data\Computers'
 
 Для сетевой папки укажите UNC-путь и убедитесь, что он доступен из PowerShell с правами администратора. Подключённые сетевые диски могут быть недоступны в повышенном сеансе.
 
