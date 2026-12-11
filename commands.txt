@@ -1,16 +1,7 @@
 LINUX
 Запуск от администратора (сценарий спросит ID и папку):
 
-  sudo bash inventory_linux.sh
-
-Или передать ID и папку заранее:
-
-  sudo bash inventory_linux.sh K00004 /mnt/inventory
-
-Сетевой ресурс должен быть заранее подключён как папка, доступная пользователю root.
-При необходимости передать созданный файл обычному пользователю:
-
-  sudo chown "$(id -u):$(id -g)" /mnt/inventory/PC-123_*.txt
+  sudo bash -c 'read -r -p "Имя пользователя SMB: " mda; read -r -p "Домен: " domain; read -r -p "ID компьютера: " id; mkdir -p /mnt/inventory && mount -t cifs "//192.168.22.250/share" /mnt/inventory -o "username=$user,domain=$domain,file_mode=0644,dir_mode=0755" && bash ./inventory_linux.sh "$id" "/mnt/inventory/Hospital IT Projects/Inventorization/Data/Computers"'
 
 
 WINDOWS
